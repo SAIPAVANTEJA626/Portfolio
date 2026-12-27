@@ -6,8 +6,8 @@
   "objective": "I build practical applications with Python and AWS. I’m looking for opportunities in software engineering, cloud computing and IT.",
   "photo": "",
   "about": [
-    "I’m a sixth-semester BTech student interested in software development and cloud computing. I learn best by building projects and exploring how the pieces fit together.",
-    "Right now, I’m improving my Python skills and getting hands-on experience with AWS. I enjoy trying new technologies and turning what I learn into practical applications."
+    "I’m a Computer Science and Engineering student at Aditya College of Engineering and Technology in Surampalem. I’m also a story writer. Whether I’m writing a scene or designing an app, I’m curious about what someone wants to do and what’s getting in their way.",
+    "That curiosity shapes how I build software. I’ve used Python and AWS to build CloudRecordManager and developed an AI bakery assistant that helps manage orders. I’m looking for a role where I can keep building software that makes everyday tasks easier."
   ],
   "email": "",
   "socials": {
@@ -15,11 +15,13 @@
     "LinkedIn": ""
   },
   "resume": "",
+  "showSkillLevels": false,
   "skills": [
     {
       "category": "Programming",
       "items": {
-        "Python": "Beginner"
+        "Python": "Beginner",
+        "Java": ""
       }
     },
     {
@@ -39,15 +41,15 @@
       "items": {
         "Git": "Learning",
         "GitHub": "Learning",
-        "VS Code": "Learning",
-        "OpenAI Codex": "Learning"
+        "VS Code": "Learning"
       }
     },
     {
       "category": "Operating Systems",
       "items": {
         "Linux": "Learning",
-        "Kali Linux": "Learning"
+        "Kali Linux": "Learning",
+        "Windows": ""
       }
     }
   ],
@@ -141,11 +143,13 @@
   "education": [
     {
       "degree": "BTech",
-      "semester": "6th semester",
-      "college": "",
-      "specialization": "",
-      "graduationYear": "",
-      "cgpa": ""
+      "semester": "3rd year, 2nd semester",
+      "college": "Aditya College of Engineering and Technology",
+      "location": "Surampalem",
+      "specialization": "CSE",
+      "graduationYear": "2028",
+      "cgpa": "8.05",
+      "startYear": "2024"
     }
   ],
   "certifications": [],

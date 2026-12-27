@@ -41,9 +41,11 @@ No output means the syntax is valid. This check cannot tell whether you spelled 
 
 Replace `name` with your preferred public name. Update `availability`, `intro`, `focus` and `objective` for the opening section. Each string in `about` becomes one paragraph. Change all references to your semester when you progress. Set `email` to a public email address and `socials.LinkedIn` to a full HTTPS link. Add other networks as name and URL pairs under socials. Email links open a visitor's email app. This site does not collect or send messages.
 
-Edit the first entry in `education` or add another object. Use `degree`, `semester`, `college`, `specialization`, `graduationYear` and `cgpa`. Leave unknown values as empty strings. Empty lists hide their sections and navigation links. Keep the most relevant entries first.
+Edit the first entry in `education` or add another object. Use `degree`, `semester`, `college`, `location`, `specialization`, `startYear`, `graduationYear` and `cgpa`. Leave unknown values as empty strings. Empty lists hide their sections and navigation links. Keep the most relevant entries first.
 
 ### Skills
+
+Set `showSkillLevels` to true to display proficiency beside each skill. The default false shows only names. The levels are still visible in the public JSON file.
 
 Add a pair such as `"SQL": "Beginner"` inside an existing items object, separated from the previous pair by a comma. To change proficiency, edit just the value, for example from Learning to Beginner, Intermediate or Advanced. Remove a pair to stop displaying it. To add a category, append an object like this to skills.
 

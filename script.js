@@ -189,9 +189,14 @@ function historyCards(id,title,items,field) {
     const card = add(grid,'article','','card');
     if (id === 'certifications') picture(card,asset(item.image,'certificates'),item.name);
     add(card,'h3',item[field]);
-    const details = [item.company,item.college,item.specialization,item.semester,item.issuer,item.category,item.date,
+    const details = [item.company,item.college,item.location,item.specialization,item.semester,item.issuer,item.category,item.date,
       [clean(item.start),clean(item.end)].filter(Boolean).join(' – ')];
-    for (const [key,label] of Object.entries({graduationYear:'Graduation',cgpa:'CGPA',issued:'Issued',expires:'Expires',credentialId:'Credential ID'})) {
+    if (clean(item.startYear) && clean(item.graduationYear)) {
+      details.push(item.startYear + '–' + item.graduationYear);
+    } else if (clean(item.graduationYear)) {
+      details.push('Graduation ' + item.graduationYear);
+    }
+    for (const [key,label] of Object.entries({cgpa:'CGPA',issued:'Issued',expires:'Expires',credentialId:'Credential ID'})) {
       if (clean(item[key])) details.push(label+' '+clean(item[key]));
     }
     add(card,'p',strings(details).join(' · '));
@@ -246,14 +251,17 @@ function render(data) {
     const copy = add(bio,'div');
     strings(data.about).forEach(p => add(copy,'p',p));
   }
-  const skills = rows('skills','category').filter(s => record(s.items) && Object.entries(s.items).some(([k,v]) => clean(k) && clean(v)));
+  const skills = rows('skills','category').filter(s => record(s.items) && Object.keys(s.items).some(clean));
   if (skills.length) {
     const grid = add(section('skills','Technical Skills','Skills'),'div','','grid');
     for (const skill of skills) {
       const card = add(grid,'article','','card');
       add(card,'h3',skill.category);
+      const tags = add(card,'div','','chips');
       for (const [key,level] of Object.entries(skill.items)) {
-        if (clean(key) && clean(level)) add(add(card,'div',key,'skill'),'small',level);
+        if (!clean(key)) continue;
+        const label = data.showSkillLevels === true && clean(level) ? key + ' · ' + level : key;
+        add(tags,'span',label,'skill');
       }
     }
   }
@@ -293,3 +301,94 @@ async function load() {
   }
 }
 load();
+
+// Draw the background locally. Pause when the tab is hidden or motion is disabled.
+function animateSky() {
+  const canvas = find('#sky');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const control = add(find('footer'),'button');
+  control.id = 'motion';
+  let width, height, colors, frame, previous = 0, time = 0;
+  let paused = false;
+  try { paused = localStorage.getItem('paused') === 'true'; } catch {}
+  const stars = Array.from({length:180}, () => ({
+    x:Math.random(), y:Math.random(), phase:Math.random()*6.28, size:.4+Math.random()**3*1.25
+  }));
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(devicePixelRatio,1.5);
+    canvas.width = width*scale;
+    canvas.height = height*scale;
+    ctx.setTransform(scale,0,0,scale,0,0);
+    colors = ctx.createLinearGradient(0,0,width,0);
+    ['#497cff','#9975ff','#d578ff','#804aff','#529aff','#50eaff']
+      .forEach((color,i) => colors.addColorStop(i/5,color));
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    ctx.fillStyle = '#b3caff';
+    for (const star of stars) {
+      ctx.globalAlpha = .4 + .32*Math.sin(star.phase+time*.8);
+      ctx.beginPath();
+      ctx.arc(star.x*width,star.y*height+6*Math.sin(time*.25+star.phase),star.size,0,Math.PI*2);
+      ctx.fill();
+    }
+    // A family of curves fans out and crosses like a ribbon of light.
+    ctx.strokeStyle = colors;
+    const mobile = width < 760;
+    const count = mobile ? 24 : 42;
+    for (let i=0; i<=count; i++) {
+      const v = i/count;
+      const sway = Math.sin(time*.42 + v*2);
+      const lift = Math.cos(time*.33 - v*2);
+      ctx.beginPath();
+      ctx.moveTo(-5,height*(.68 + .21*v + .05*sway));
+      ctx.bezierCurveTo(width*.23,height*(1.13-.34*v),
+        width*.42,height*(.57+.55*v+.09*lift),
+        width*.64,height*(.8-.09*v+.05*sway));
+      ctx.bezierCurveTo(width*.81,height*(.66-.34*v+.12*lift),
+        width*.88,height*(.16+.58*v+.06*sway),
+        width+5,height*(.24+.31*v+.1*lift));
+      ctx.globalAlpha = .09+.26*(1-v)**3;
+      ctx.lineWidth = i===0 ? 1.5 : .8;
+      ctx.stroke();
+      if (i%4===0) {
+        ctx.globalAlpha = .035;
+        ctx.lineWidth = mobile ? 15 : 35;
+        ctx.stroke();
+      }
+    }
+  }
+  function tick(now) {
+    if (now-previous >= 40) {
+      time += Math.min(now-previous,80)/1000;
+      previous = now;
+      draw();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    document.body.classList.toggle('paused',paused);
+    control.hidden = motion.matches;
+    control.textContent = paused ? 'Resume animation' : 'Pause animation';
+    if (!paused && !motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  control.onclick = () => {
+    paused = !paused;
+    try { localStorage.setItem('paused',String(paused)); } catch {}
+    syncMotion();
+  };
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',syncMotion);
+  motion.addEventListener('change',syncMotion);
+  resize();
+  syncMotion();
+}
+animateSky();
