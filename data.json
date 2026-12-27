@@ -1,0 +1,154 @@
+{
+  "name": "SAI PAVAN TEJA CHELLUBOINA",
+  "intro": "BTech Student",
+  "focus": "Software & Cloud",
+  "availability": "Open to opportunities",
+  "objective": "I build practical applications with Python and AWS. I’m looking for opportunities in software engineering, cloud computing and IT.",
+  "photo": "",
+  "about": [
+    "I’m a sixth-semester BTech student interested in software development and cloud computing. I learn best by building projects and exploring how the pieces fit together.",
+    "Right now, I’m improving my Python skills and getting hands-on experience with AWS. I enjoy trying new technologies and turning what I learn into practical applications."
+  ],
+  "email": "",
+  "socials": {
+    "GitHub": "https://github.com/SAIPAVANTEJA626",
+    "LinkedIn": ""
+  },
+  "resume": "",
+  "skills": [
+    {
+      "category": "Programming",
+      "items": {
+        "Python": "Beginner"
+      }
+    },
+    {
+      "category": "Cloud Computing",
+      "items": {
+        "AWS": "Learning",
+        "Amazon EC2": "Learning",
+        "Amazon S3": "Learning",
+        "AWS Lambda": "Learning",
+        "Amazon API Gateway": "Learning",
+        "Amazon DynamoDB": "Learning",
+        "AWS IAM": "Learning"
+      }
+    },
+    {
+      "category": "Development Tools",
+      "items": {
+        "Git": "Learning",
+        "GitHub": "Learning",
+        "VS Code": "Learning",
+        "OpenAI Codex": "Learning"
+      }
+    },
+    {
+      "category": "Operating Systems",
+      "items": {
+        "Linux": "Learning",
+        "Kali Linux": "Learning"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "name": "CloudRecordManager",
+      "description": "An AWS application for creating, reading, updating and deleting records.",
+      "category": "Cloud",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "Flask",
+        "API Gateway",
+        "Lambda",
+        "DynamoDB"
+      ],
+      "github": "https://github.com/SAIPAVANTEJA626/CloudRecordManager",
+      "demo": "",
+      "status": "",
+      "completed": "",
+      "featured": true,
+      "image": "",
+      "alt": ""
+    },
+    {
+      "name": "AI Bakery Assistant",
+      "description": "An AI-powered bakery assistant with order management and integrations.",
+      "category": "AI",
+      "technologies": [
+        "Python",
+        "LangChain",
+        "LangGraph"
+      ],
+      "github": "https://github.com/SAIPAVANTEJA626/24P31A0521_DriveReady_OPC_2026-main",
+      "image": "",
+      "featured": true,
+      "alt": "",
+      "status": "",
+      "completed": "",
+      "demo": ""
+    },
+    {
+      "name": "AWS Team Notes",
+      "description": "An AWS mini-project for shared team notes.",
+      "category": "Cloud",
+      "technologies": [
+        "AWS"
+      ],
+      "github": "https://github.com/SAIPAVANTEJA626/-aws-mini-project-teamnotes-",
+      "image": "",
+      "alt": "",
+      "status": "",
+      "completed": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "name": "AWS S3 Static Website",
+      "description": "A project intended to explore static website hosting with Amazon S3.",
+      "category": "Cloud",
+      "technologies": [
+        "Amazon S3"
+      ],
+      "github": "https://github.com/SAIPAVANTEJA626/s3-static-website",
+      "image": "",
+      "alt": "",
+      "status": "",
+      "completed": "",
+      "demo": "",
+      "featured": false
+    },
+    {
+      "name": "LeetCode Solutions",
+      "description": "A collection of coding exercises and problem-solving solutions.",
+      "category": "Algorithms",
+      "technologies": [
+        "Java",
+        "Python"
+      ],
+      "github": "https://github.com/SAIPAVANTEJA626/LeetCode-Solutions",
+      "image": "",
+      "alt": "",
+      "status": "",
+      "completed": "",
+      "demo": "",
+      "featured": false
+    }
+  ],
+  "education": [
+    {
+      "degree": "BTech",
+      "semester": "6th semester",
+      "college": "",
+      "specialization": "",
+      "graduationYear": "",
+      "cgpa": ""
+    }
+  ],
+  "certifications": [],
+  "achievements": [],
+  "experience": []
+}

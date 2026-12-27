@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 510" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="edge"><stop stop-color="#5245ff"/><stop offset=".08" stop-color="#26135d"/><stop offset=".46" stop-color="#6732cb"/><stop offset=".5" stop-color="#ce9aff"/><stop offset=".54" stop-color="#5232ca"/><stop offset=".94" stop-color="#102568"/><stop offset="1" stop-color="#518bff"/></linearGradient>
+ <linearGradient id="surface" x2=".9" y2=".5"><stop stop-color="#cb9cff"/><stop offset=".38" stop-color="#8640fa"/><stop offset=".78" stop-color="#5135dc"/><stop offset="1" stop-color="#416fff"/></linearGradient>
+ <linearGradient id="tile" x2="1" y2="1"><stop stop-color="#493485"/><stop offset="1" stop-color="#0d1231"/></linearGradient>
+ <filter id="glow" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+ <path id="face" d="M137 199Q118 188 137 177L278 98Q300 86 322 98L463 177Q482 188 463 199L322 278Q300 290 278 278Z"/>
+ <g id="plate">
+ <path fill="url(#edge)" stroke="#8275ff" d="M128 188V218Q128 225 137 230L278 309Q300 321 322 309L463 230Q472 225 472 218V188Z"/>
+ <use xlink:href="#face" fill="#1a1552" stroke="#a98aff" stroke-width="2"/>
+ <use xlink:href="#face" transform="translate(45 28) scale(.85)" stroke="#805fff" stroke-width="3"/>
+ <path d="M157 225l32 18m208 11 5-3m8-5 5-3m8-5 5-3" stroke="#b4eaff" stroke-width="4"/>
+ </g>
+ <g id="box"><rect x="-42" y="-42" width="84" height="84" rx="20" fill="url(#tile)" stroke="#9d87ff" stroke-width="1.5"/></g>
+ <path id="star" d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8" fill="#b2adff"/>
+</defs>
+<g stroke="#7761fc" opacity=".55">
+<path d="M21 296 300 456 578 296M20 253 300 413 580 253M68 180 300 49 547 190M82 337V220L287 103M514 144V320L302 440" stroke-dasharray="4 7"/>
+<path d="M16 328 207 438h57M394 462l168-96v-46M104 134 274 36h65M35 245l85 49"/>
+</g>
+<g fill="#818bff"><circle cx="82" cy="337" r="4"/><circle cx="514" cy="320" r="4"/><circle cx="339" cy="36" r="4"/><circle cx="264" cy="438" r="4"/><circle cx="35" cy="245" r="4"/></g>
+<use xlink:href="#star" x="177" y="76"/><use xlink:href="#star" x="551" y="226"/><use xlink:href="#star" x="366" y="425"/><use xlink:href="#star" x="60" y="388"/>
+<use xlink:href="#plate" y="112"/>
+<use xlink:href="#face" y="100" fill="#237aff" filter="url(#glow)"/>
+<use xlink:href="#plate" y="56"/>
+<use xlink:href="#face" y="48" fill="#bb53ff" filter="url(#glow)"/>
+<use xlink:href="#plate"/>
+<use xlink:href="#face" fill="url(#surface)" stroke="#dbbcff" stroke-width="2"/>
+<g transform="matrix(1 .54 -1 .54 300 188)" stroke="white" stroke-width="13"><path d="M-39-31-70 0l31 31M39-31 70 0 39 31M15-48-15 48"/></g>
+<g stroke="#c4bcff" stroke-width="4">
+<g transform="translate(91 146) rotate(-12)"><use xlink:href="#box"/><path d="M-15 14a11 11 0 0 1-1-22 16 16 0 0 1 31 1 11 11 0 0 1 0 21Z"/></g>
+<g transform="translate(495 100) rotate(12)" stroke="#91caff"><use xlink:href="#box"/><path d="M-19-13-6 0-19 13M1 14h18"/></g>
+<g transform="translate(491 378) rotate(10) scale(.9)"><use xlink:href="#box"/><ellipse cy="-14" rx="19" ry="8"/><path d="M-19-14v28a19 8 0 0 0 38 0v-28M-19 0a19 8 0 0 0 38 0"/></g>
+</g></svg>

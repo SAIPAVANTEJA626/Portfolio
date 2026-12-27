@@ -1,0 +1,8 @@
+.env*
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+.DS_Store
+node_modules/
